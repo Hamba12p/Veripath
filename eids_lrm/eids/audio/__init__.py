@@ -1,0 +1,1 @@
+"""EIDS Audio module"""
