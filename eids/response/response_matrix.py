@@ -101,8 +101,8 @@ class AdaptiveResponseMatrix:
         return resp
 
     def _print_response(self, r: Response) -> None:
-        tier_icons = {0: "✅", 1: "ℹ️ ", 2: "⚠️ ", 3: "🔶", 4: "🔴", 5: "🚨"}
-        icon = tier_icons.get(r.tier, "❓")
+        tier_icons = {0: "[OK]", 1: "[i]", 2: "[!]", 3: "[*]", 4: "[X]", 5: "[!]"}
+        icon = tier_icons.get(r.tier, "[?]")
         print(
             f"\n{icon} EIDS Response | Tier {r.tier} | {r.emotion.upper()} "
             f"(conf={r.context['confidence']:.2f}, speed={r.context['speed_kmh']:.0f}km/h)"

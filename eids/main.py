@@ -127,13 +127,16 @@ async def main() -> None:
         summary = await mood_log.summary(SESSION_ID)
         await mood_log.close()
 
-        print(f"\n── Session Summary ──────────────────────────────────")
+        print(f"\n-- Session Summary ----------------------------------")
         print(f"Session: {SESSION_ID[:8]}...")
         print(f"Events:  {summary.get('total_events', 0)}")
         for e in summary.get("emotions", []):
             print(f"  {e['emotion']:12s}: {e['pct']:5.1f}%  (arousal={e['avg_arousal']:.2f}, valence={e['avg_valence']:.2f})")
-        print(f"─────────────────────────────────────────────────────\n")
+        print(f"--------------------------------------------------\n")
 
 
 if __name__ == "__main__":
+    import sys
+    if sys.platform == 'win32':
+        asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
     asyncio.run(main())
